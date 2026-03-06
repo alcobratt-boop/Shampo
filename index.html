@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبدالله العجمي لصيانة السيارات</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+body{font-family:'Cairo',sans-serif;background:#f0f4f8;margin:0;padding:0;transition:0.3s;}
+.dark-mode{background:#121212;color:#e0e0e0;}
+.dark-mode .card,.dark-mode .table{background:#1e1e1e !important;color:#e0e0e0;}
+.navbar{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;}
+.offcanvas{background:#1e3a8a;color:white;}
+.stat-card{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;border-radius:12px;padding:20px;}
+img{max-width:120px;border-radius:8px;}
+.table img{max-width:60px;}
+.btn-primary{background:linear-gradient(135deg,#1e3a8a,#3b82f6);border:none;}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand" href="#"><i class="fas fa-car-side"></i> عبدالله العجمي</a>
+    <h3 class="mx-auto mb-0 text-white" id="pageTitle">الداشبورد</h3>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-start text-white" tabindex="-1" id="sidebarOffcanvas" style="background:#1e3a8a;width:280px;">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="fas fa-car-side"></i> القائمة</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a href="#" onclick="showSection('dashboard');" class="d-block py-3 text-white text-decoration-none active">الرئيسية</a>
+    <a href="#" onclick="showSection('add');" class="d-block py-3 text-white text-decoration-none">إضافة سيارة</a>
+    <a href="#" onclick="showSection('list');" class="d-block py-3 text-white text-decoration-none">قائمة السيارات</a>
+    <a href="#" onclick="showSection('reports');" class="d-block py-3 text-white text-decoration-none">التقارير</a>
+    <hr>
+    <button onclick="toggleDarkMode()" class="btn btn-light w-100"><i class="fas fa-moon"></i> دارك مود</button>
+    <p class="text-center mt-4 small">راشد المعمري<br>97744772</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+
+<!-- Dashboard -->
+<div id="dashboard" class="section">
+    <div class="row g-4">
+        <div class="col-md-4"><div class="stat-card text-center"><h2 id="totalCars">0</h2><p>سيارة مسجلة</p></div></div>
+        <div class="col-md-4"><div class="stat-card text-center"><h2 id="totalRevenue">0</h2><p>ريال إجمالي</p></div></div>
+        <div class="col-md-4"><div class="stat-card text-center"><h2 id="todayServices">0</h2><p>صيانة اليوم</p></div></div>
+    </div>
+</div>
+
+<!-- Add Car -->
+<div id="add" class="section" style="display:none;">
+    <div class="card">
+        <div class="card-body">
+            <label>اسم صاحب السيارة</label><input type="text" id="owner" class="form-control">
+            <label>رقم اللوحة</label><input type="text" id="plate" class="form-control">
+            <label>نوع السيارة</label>
+            <select id="carType" class="form-control">
+                <option>تويوتا</option><option>هوندا</option><option>نيسان</option><option>مرسيدس</option><option>أخرى</option>
+            </select>
+            <label>موديل السيارة</label><input type="text" id="model" class="form-control">
+            <label>رقم الشاصي</label><input type="text" id="vin" class="form-control">
+            <label>صورة الملكية</label><input type="file" id="ownershipImage" class="form-control" accept="image/*">
+            <label>صورة السيارة</label><input type="file" id="carImage" class="form-control" accept="image/*">
+            <label>الكيلومترات</label><input type="number" id="km" class="form-control">
+
+            <hr>
+            <h5>الصيانة</h5>
+            <label>تغيير الزيت (نوع الزيت)</label>
+            <select id="oilType" class="form-control">
+                <option>0W-20</option><option>5W-30</option><option>10W-40</option><option>15W-40</option>
+            </select>
+            <label>مبلغ الزيت (ريال)</label><input type="number" id="oilPrice" class="form-control">
+            <label>تغيير فلاتر</label>
+            <input type="number" id="filterPrice" class="form-control" placeholder="مبلغ فلتر (ريال)">
+            <label>تغيير بلكات</label>
+            <input type="number" id="brakePadPrice" class="form-control" placeholder="مبلغ (ريال)">
+            <label>تغيير زيت الجير</label>
+            <select id="gearOilType" class="form-control">
+                <option>أوتوماتيك</option><option>CVT</option><option>MT</option>
+            </select>
+            <label>فلتر الجير؟</label>
+            <select id="gearFilter" class="form-control">
+                <option>مع فلتر</option><option>بدون فلتر</option>
+            </select>
+            <input type="number" id="gearOilPrice" class="form-control" placeholder="مبلغ (ريال)">
+            <label>تغيير البطارية</label>
+            <input type="number" id="batteryPrice" class="form-control" placeholder="مبلغ (ريال)">
+
+            <hr>
+            <h5>الفحص الكمبيوتر</h5>
+            <label>نوع الفحص</label>
+            <select id="diagnostic" class="form-control">
+                <option>المحرك</option><option>البريك ABS</option><option>الكمبيوتر الفرعي</option><option>إلكترونيات</option>
+            </select>
+            <label>مبلغ الفحص (ريال)</label><input type="number" id="diagnosticPrice" class="form-control">
+            <label>تم الحل؟</label>
+            <select id="diagnosticSolved" class="form-control">
+                <option>نعم</option><option>لا</option>
+            </select>
+
+            <hr>
+            <h5>الصبغ</h5>
+            <label>رقم الصبغ</label><input type="text" id="paintNumber" class="form-control">
+            <label>تاريخ التسليم</label><input type="date" id="paintDate" class="form-control">
+
+            <hr>
+            <button onclick="saveCar()" class="btn btn-primary w-100 mt-3">حفظ السيارة ✅</button>
+        </div>
+    </div>
+</div>
+
+<!-- Car List -->
+<div id="list" class="section" style="display:none;">
+    <input type="text" id="searchInput" class="form-control mb-3" placeholder="ابحث..." onkeyup="filterTable()">
+    <table class="table table-bordered table-striped">
+        <thead><tr><th>المالك</th><th>اللوحة</th><th>السيارة</th><th>الإجمالي</th><th>خيارات</th></tr></thead>
+        <tbody id="carsTableBody"></tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let cars = [];
+
+function showSection(sec){
+    document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+    document.getElementById(sec).style.display='block';
+    const off = bootstrap.Offcanvas.getInstance(document.getElementById('sidebarOffcanvas'));
+    if(off) off.hide();
+}
+
+function toggleDarkMode(){document.body.classList.toggle('dark-mode');}
+
+function saveCar(){
+    let car = {
+        owner: document.getElementById('owner').value,
+        plate: document.getElementById('plate').value,
+        carType: document.getElementById('carType').value,
+        model: document.getElementById('model').value,
+        vin: document.getElementById('vin').value,
+        km: document.getElementById('km').value,
+        oilType: document.getElementById('oilType').value,
+        oilPrice: +document.getElementById('oilPrice').value||0,
+        filterPrice: +document.getElementById('filterPrice').value||0,
+        brakePadPrice: +document.getElementById('brakePadPrice').value||0,
+        gearOilType: document.getElementById('gearOilType').value,
+        gearFilter: document.getElementById('gearFilter').value,
+        gearOilPrice: +document.getElementById('gearOilPrice').value||0,
+        batteryPrice: +document.getElementById('batteryPrice').value||0,
+        diagnostic: document.getElementById('diagnostic').value,
+        diagnosticPrice: +document.getElementById('diagnosticPrice').value||0,
+        diagnosticSolved: document.getElementById('diagnosticSolved').value,
+        paintNumber: document.getElementById('paintNumber').value,
+        paintDate: document.getElementById('paintDate').value,
+        timestamp: new Date().toLocaleString()
+    };
+    cars.push(car);
+    localStorage.setItem('cars', JSON.stringify(cars));
+    alert('تم حفظ السيارة ✅');
+    document.getElementById('add').querySelectorAll('input,select').forEach(i=>i.value='');
+    loadCars();
+}
+
+function loadCars(){
+    let tbody = document.getElementById('carsTableBody');
+    tbody.innerHTML='';
+    cars = JSON.parse(localStorage.getItem('cars'))||[];
+    cars.forEach((c,i)=>{
+        let total = c.oilPrice+c.filterPrice+c.brakePadPrice+c.gearOilPrice+c.batteryPrice+c.diagnosticPrice;
+        let tax = total*0.05;
+        let totalWithTax = total+tax;
+        tbody.innerHTML+=`<tr>
+        <td>${c.owner||''}</td>
+        <td>${c.plate||''}</td>
+        <td>${c.carType||''} ${c.model||''}</td>
+        <td>${totalWithTax.toFixed(2)} ر.ع</td>
+        <td><button class="btn btn-sm btn-primary" onclick="viewCar(${i})">عرض</button></td>
+        </tr>`;
+    });
+}
+
+function viewCar(index){
+    let c = cars[index];
+    alert(
+        `المالك: ${c.owner||''}\nاللوحة: ${c.plate||''}\nالسيارة: ${c.carType||''} ${c.model||''}\nالكيلومترات: ${c.km||''}\nتاريخ التسجيل: ${c.timestamp}`
+    );
+}
+
+function filterTable(){
+    let filter = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('#carsTableBody tr').forEach(row=>{
+        row.style.display = row.innerText.toLowerCase().includes(filter)?'':'none';
+    });
+}
+
+window.onload=()=>{
+    cars = JSON.parse(localStorage.getItem('cars'))||[];
+    loadCars();
+};
+</script>
+</body>
+</html>
